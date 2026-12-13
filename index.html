@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#171915" />
+    <meta name="description" content="Birga — yaqin insoningiz bilan virtual muzey sayohati." />
+    <title>Birga — virtual sayohat</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Birga bosh sahifa">
+          <span class="brand-mark">b.</span>
+          <span>BIRGA<span class="brand-caption">VIRTUAL SAYOHAT</span></span>
+        </a>
+        <div class="top-actions">
+          <span class="room-status"><span></span> Xususiy xona</span>
+          <button class="button button-outline invite-button" type="button">Sherikni taklif qilish <span aria-hidden="true">↗</span></button>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro">
+          <p class="eyebrow">BUGUNGI SAYOHATINGIZ</p>
+          <div class="intro-row">
+            <div>
+              <h1>Birga bo‘lishning<br /><em>yangi usuli.</em></h1>
+              <p class="intro-copy">Shoshilmang. Bu joy faqat ikkingiz uchun.</p>
+            </div>
+            <div class="guest-card">
+              <div class="guest-avatars" aria-hidden="true"><span>✦</span><span>?</span></div>
+              <div><strong>Siz va hamrohingiz</strong><small>Hamrohingizni taklif qiling</small></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="journey-section" aria-labelledby="journey-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">BIRINCHI MANZIL · 01 / 03</p>
+              <h2 id="journey-title">Xotiralar muzeyi</h2>
+            </div>
+            <button class="sound-toggle" type="button" aria-pressed="false"><span>♫</span> Tinch musiqa <i></i></button>
+          </div>
+
+          <div class="museum" id="museum">
+            <div class="museum-ceiling"></div>
+            <div class="museum-wall">
+              <div class="wall-label"><span>KO‘RGAZMA 01</span><span>IKKOVINGIZNING HIKOYA</span></div>
+              <button class="artwork art-one" type="button" data-art="Birinchi uchrashuv" aria-label="Birinchi uchrashuv asarini ko‘rish"><span class="art-orb"></span><span class="art-caption">01 — Birinchi uchrashuv</span></button>
+              <button class="artwork art-two" type="button" data-art="Unutilmas kun" aria-label="Unutilmas kun asarini ko‘rish"><span class="art-orb"></span><span class="art-caption">02 — Unutilmas kun</span></button>
+              <button class="artwork art-three" type="button" data-art="Keyingi manzil" aria-label="Keyingi manzil asarini ko‘rish"><span class="art-orb"></span><span class="art-caption">03 — Keyingi manzil</span></button>
+              <span class="hotspot hotspot-one" aria-hidden="true">1</span>
+              <span class="hotspot hotspot-two" aria-hidden="true">2</span>
+              <div class="museum-plinth"><span>BU JOYDA SIZNING HIKOYA BOSHLANADI</span></div>
+            </div>
+            <div class="museum-floor"></div>
+            <div class="scene-note"><span class="note-dot"></span><span id="scene-note">Zalni tomosha qiling · asarlardan birini bosing</span></div>
+          </div>
+
+          <div class="journey-controls">
+            <div class="room-dots" aria-label="Sayohat manzillari">
+              <button class="room-dot is-active" type="button" data-room="0" aria-label="Birinchi zal"></button>
+              <button class="room-dot" type="button" data-room="1" aria-label="Ikkinchi zal"></button>
+              <button class="room-dot" type="button" data-room="2" aria-label="Uchinchi zal"></button>
+              <span id="room-name">Xotiralar zali</span>
+            </div>
+            <button class="button button-light next-room" type="button">Keyingi zal <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+
+        <section class="lower-grid">
+          <article class="memory-card">
+            <div class="card-heading">
+              <div><p class="eyebrow">SIZNING JOYINGIZ</p><h2>Foto-devor</h2></div>
+              <label class="button button-small upload-button" for="photo-input">+ Surat qo‘shish</label>
+              <input id="photo-input" type="file" accept="image/*" hidden />
+            </div>
+            <p class="card-copy">Birgalikdagi xotirangizni shu yerga joylang.</p>
+            <div class="photo-wall" id="photo-wall">
+              <div class="photo-placeholder"><span>✳</span><small>Hali surat yo‘q</small></div>
+              <div class="photo-placeholder"><span>＋</span><small>Yangi xotira</small></div>
+            </div>
+            <p class="privacy-note">Demo: suratlar faqat shu qurilmada ko‘rinadi.</p>
+          </article>
+
+          <article class="prompt-card">
+            <div class="prompt-top"><p class="eyebrow">BIR-BIRINGIZNI YAXSHIROQ BILING</p><span>✳</span></div>
+            <h2>Qaysi joyga<br />yana birga borishni<br /><em>xohlardingiz?</em></h2>
+            <div class="answer-list" id="answer-list">
+              <button type="button" data-answer="Dengiz bo‘yiga">Dengiz bo‘yiga <span>↗</span></button>
+              <button type="button" data-answer="Tog‘lar orasiga">Tog‘lar orasiga <span>↗</span></button>
+              <button type="button" data-answer="Eski shaharga">Eski shaharga <span>↗</span></button>
+            </div>
+            <p class="answer-feedback" id="answer-feedback" aria-live="polite">Javobingizni tanlang — suhbatni boshlang.</p>
+          </article>
+        </section>
+
+        <section class="game-strip">
+          <div class="game-icon" aria-hidden="true">♡</div>
+          <div class="game-text"><p class="eyebrow">BIRGA O‘YNANG</p><h2>Bir-biringizni qanchalik bilasiz?</h2><p>Navbat bilan javob bering, mos tushgan javoblar uchun yulduz to‘plang.</p></div>
+          <button class="button button-outline game-button" type="button">O‘yinni boshlash <span aria-hidden="true">→</span></button>
+        </section>
+      </main>
+      <footer><span>BIRGA — yaqinlik uchun yaratilgan.</span><span>Demo versiya · 2026</span></footer>
+    </div>
+
+    <dialog id="art-dialog" class="modal">
+      <form method="dialog"><button class="modal-close" aria-label="Yopish">×</button></form>
+      <p class="eyebrow">MUZEY EKSPONATI</p>
+      <h2 id="art-title">Birinchi uchrashuv</h2>
+      <p>Bu xotirani hamrohingiz bilan bo‘lishing. Siz uchun nimasi eng esda qolarli?</p>
+      <button class="button button-light modal-action" type="button">Savolga javob berish <span>→</span></button>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
